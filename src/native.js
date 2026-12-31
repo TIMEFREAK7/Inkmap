@@ -8,7 +8,8 @@ export const BackupFolder = isDesktop ? window.inkmapBackupFolder : registerPlug
 export const device = isDesktop ? 'computer' : 'phone';
 export const FileShare = registerPlugin('FileShare');
 export const Calendar = registerPlugin('Calendar');
-export const Widget = registerPlugin('Widget');
+export const Widgets = registerPlugin('Widgets');
+export const Launch = registerPlugin('Launch');
 
 // Android's share sheet on the phone; the browser's share sheet or a download elsewhere.
 // Text files pass as text; anything else (a picture) as base64.

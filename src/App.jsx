@@ -13,16 +13,17 @@ import Passport from './Passport.jsx';
 import Celebrate from './Celebrate.jsx';
 import Postcard from './Postcard.jsx';
 import { GlobeIcon, StatsIcon, FamilyIcon, StampIcon } from './icons.jsx';
-import { applyTheme, savedTheme, cssVar } from './theme.js';
+import { applyTheme, savedTheme } from './theme.js';
 import { Capacitor } from '@capacitor/core';
-import { Widget } from './native.js';
+import { Launch, Widgets } from './native.js';
+import { indiaWidget, worldWidget } from './widgetMap.js';
 import { closeTopDialog } from './sheet.jsx';
 import Inbox from './Inbox.jsx';
 import BoardingScan from './BoardingScan.jsx';
 import { findPhotoTrips, importTimeline, importBoardingPass, importCalendar, importSheet } from './photos.js';
 import { km, HOME_KM } from './backfill.js';
 import { scheduleBackup, onBackupResult } from './backup.js';
-import { loadCountries, startPlaces } from './data.js';
+import { loadCountries, loadRegions, startPlaces } from './data.js';
 import { db } from './db.js';
 import { makeVisit, stats } from './visits.js';
 import { prunePhotos } from './visitPhotos.js';
@@ -34,6 +35,8 @@ export default function App() {
   const [places, setPlaces] = useState(null);
   const [visits, setVisits] = useState([]);
   const [family, setFamily] = useState([]);
+  const [loaded, setLoaded] = useState(false); // visits read from the phone: before that, zero is not a count
+  const [want, setWant] = useState(null); // what a widget or shortcut asked to open
   const [adding, setAdding] = useState(false);
   const [focus, setFocus] = useState(null);
   const [undo, setUndo] = useState(null);
@@ -55,7 +58,7 @@ export default function App() {
   const [start, setStart] = useState(undefined); // where the globe faced last time; undefined while loading
   const [showFps, setShowFps] = useState(() => { try { return localStorage.getItem('inkmap.fps') === '1'; } catch { return false; } });
 
-  const reload = () => db.visits.orderBy('createdAt').reverse().toArray().then(setVisits);
+  const reload = () => db.visits.orderBy('createdAt').reverse().toArray().then(v => { setVisits(v); setLoaded(true); });
   const reloadSuggestions = () => db.suggestions.where('status').equals('pending').toArray()
     .then(l => setSuggestions(l.sort((a, b) => b.dateFrom.localeCompare(a.dateFrom))));
   const reloadFamily = () => db.family.orderBy('friendId').toArray().then(setFamily);
@@ -74,10 +77,43 @@ export default function App() {
   const saveCenter = c => db.settings.put({ key: 'lastCenter', value: c });
 
   const s = useMemo(() => stats(visits, countries?.list.length), [visits, countries]);
-  // The home-screen widget (Android) shows the same counts, in the app's colour.
+  // The home-screen widgets (Android) show the same counts and two small maps. A moment later, so opening the app comes first.
   useEffect(() => {
-    if (Capacitor.isNativePlatform() && countries) Widget.update({ continents: s.continents, countries: s.countries, cities: s.cities, colour: cssVar('--primary') }).catch(() => {});
-  }, [s.continents, s.countries, s.cities, theme, countries]);
+    if (!Capacitor.isNativePlatform() || !countries || !loaded) return;
+    let old = false;
+    const t = setTimeout(async () => {
+      try {
+        const regions = await loadRegions('IN');
+        if (old) return;
+        await Widgets.save({ json: JSON.stringify({ countries: s.countries, cities: s.cities, world: worldWidget(countries.geo, visits, s.visitedCodes),
+          india: regions?.adm1 && indiaWidget(regions.adm1, visits) }) });
+      } catch (e) { console.warn('The widgets were not updated', e); }
+    }, 1500);
+    return () => { old = true; clearTimeout(t); };
+  }, [visits, countries, loaded, s]);
+
+  // A tap on a widget or a long-press shortcut (Android), done once the map data and profile are there.
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return;
+    const take = () => Launch.take().then(({ url }) => setWant(/^inkmap:\/\/open\/([a-z]+)$/.exec(url)?.[1] ?? null)).catch(() => {});
+    take();
+    const listening = Launch.addListener('open', take);
+    return () => { listening.then(l => l.remove()); };
+  }, []);
+  useEffect(() => {
+    if (!want || !countries || !profile || !loaded) return;
+    let tries = 0, t;
+    const go = () => {
+      if (want === 'postcard' && !snapRef.current && tries++ < 40) { t = setTimeout(go, 200); return; } // the globe draws it
+      closeTopDialog();
+      setAdding(want === 'add'); setBoarding(want === 'boarding'); setPostcard(want === 'postcard');
+      setCountry(want === 'india' ? 'IN' : null); setEditing(null); setInbox(false); setSettings(false);
+      setTab(want === 'stats' ? 'stats' : 'globe');
+      setWant(null);
+    };
+    go();
+    return () => clearTimeout(t);
+  }, [want, countries, profile, loaded]);
   // Recent places for the empty search: newest first, each place once.
   const recent = useMemo(() => {
     const seen = new Set();

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Every widget: one picture and up to 16 invisible buttons (WidgetKit.java places them). From widget-kit/ on the SSD. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+    <FrameLayout android:id="@+id/w_box" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_gravity="center">
+        <ImageView android:id="@+id/w_img" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:importantForAccessibility="no" />
+        <FrameLayout android:id="@+id/w_t0" android:layout_width="48dp" android:layout_height="48dp" android:visibility="gone" android:background="?android:attr/selectableItemBackground" />
+        <FrameLayout android:id="@+id/w_t1" android:layout_width="48dp" android:layout_height="48dp" android:visibility="gone" android:background="?android:attr/selectableItemBackground" />
+        <FrameLayout android:id="@+id/w_t2" android:layout_width="48dp" android:layout_height="48dp" android:visibility="gone" android:background="?android:attr/selectableItemBackground" />
+        <FrameLayout android:id="@+id/w_t3" android:layout_width="48dp" android:layout_height="48dp" android:visibility="gone" android:background="?android:attr/selectableItemBackground" />
+        <FrameLayout android:id="@+id/w_t4" android:layout_width="48dp" android:layout_height="48dp" android:visibility="gone" android:background="?android:attr/selectableItemBackground" />
+        <FrameLayout android:id="@+id/w_t5" android:layout_width="48dp" android:layout_height="48dp" android:visibility="gone" android:background="?android:attr/selectableItemBackground" />
+        <FrameLayout android:id="@+id/w_t6" android:layout_width="48dp" android:layout_height="48dp" android:visibility="gone" android:background="?android:attr/selectableItemBackground" />
+        <FrameLayout android:id="@+id/w_t7" android:layout_width="48dp" android:layout_height="48dp" android:visibility="gone" android:background="?android:attr/selectableItemBackground" />
+        <FrameLayout android:id="@+id/w_t8" android:layout_width="48dp" android:layout_height="48dp" android:visibility="gone" android:background="?android:attr/selectableItemBackground" />
+        <FrameLayout android:id="@+id/w_t9" android:layout_width="48dp" android:layout_height="48dp" android:visibility="gone" android:background="?android:attr/selectableItemBackground" />
+        <FrameLayout android:id="@+id/w_t10" android:layout_width="48dp" android:layout_height="48dp" android:visibility="gone" android:background="?android:attr/selectableItemBackground" />
+        <FrameLayout android:id="@+id/w_t11" android:layout_width="48dp" android:layout_height="48dp" android:visibility="gone" android:background="?android:attr/selectableItemBackground" />
+        <FrameLayout android:id="@+id/w_t12" android:layout_width="48dp" android:layout_height="48dp" android:visibility="gone" android:background="?android:attr/selectableItemBackground" />
+        <FrameLayout android:id="@+id/w_t13" android:layout_width="48dp" android:layout_height="48dp" android:visibility="gone" android:background="?android:attr/selectableItemBackground" />
+        <FrameLayout android:id="@+id/w_t14" android:layout_width="48dp" android:layout_height="48dp" android:visibility="gone" android:background="?android:attr/selectableItemBackground" />
+        <FrameLayout android:id="@+id/w_t15" android:layout_width="48dp" android:layout_height="48dp" android:visibility="gone" android:background="?android:attr/selectableItemBackground" />
+    </FrameLayout>
+</FrameLayout>

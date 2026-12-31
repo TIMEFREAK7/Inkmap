@@ -27,14 +27,6 @@
 
         </activity>
 
-        <!-- Home-screen widget with the counts (InkmapWidget, fed by WidgetPlugin). -->
-        <receiver android:name=".InkmapWidget" android:exported="false" android:label="@string/widget_label">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-            </intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info" />
-        </receiver>
-
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
@@ -44,6 +36,21 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths"></meta-data>
         </provider>
+
+        <!-- widgets: written by widget-kit/sync.mjs -->
+        <receiver android:name=".InkmapWidget" android:exported="false" android:label="@string/w_inkmap_widget">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/w_inkmap_widget" />
+        </receiver>
+        <receiver android:name=".Widgets$India" android:exported="false" android:label="@string/w_india">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/w_india" />
+        </receiver>
+        <!-- /widgets -->
     </application>
 
     <!-- Fully offline: no network permission. tools:node="remove" also strips it if a plugin ever adds one. -->

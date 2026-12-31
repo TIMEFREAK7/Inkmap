@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="w_inkmap_widget">Your map</string>
+    <string name="w_inkmap_widget_about">The places you have been</string>
+    <string name="w_india">India</string>
+    <string name="w_india_about">The states you have been to</string>
+</resources>

@@ -13,8 +13,10 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(BackupFolderPlugin.class);
         registerPlugin(FileSharePlugin.class);
         registerPlugin(CalendarPlugin.class);
-        registerPlugin(WidgetPlugin.class);
+        registerPlugin(WidgetsPlugin.class);
+        registerPlugin(LaunchPlugin.class);
         super.onCreate(savedInstanceState);
+        WidgetKit.shortcuts(this, "#08302f", Widgets.SHORTCUTS);
         // Ask for the screen's fastest refresh rate; some phones otherwise hold WebView apps at 60 or 90 Hz.
         Display display = getWindowManager().getDefaultDisplay();
         Display.Mode best = display.getMode();
