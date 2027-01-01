@@ -16,8 +16,9 @@ export async function loadCountries() {
 }
 
 // Columns: id name ascii lat lon cc admin1 pop alts section (see data-pipeline/build.mjs).
+// Git on Windows can check these files out with CRLF, so both parsers take either line ending.
 export function parsePlaces(text) {
-  const lines = text.split('\n');
+  const lines = text.split(/\r?\n/);
   const places = new Array(lines.length - 2);
   let n = 0;
   for (let i = 1; i < lines.length; i++) {
@@ -78,7 +79,7 @@ export function loadRegions(code) {
 export const loadBoundarySources = () => fetch(url('boundary-sources.json')).then(r => r.json());
 
 // Columns: iata name lat lon cc city (see data-pipeline/build.mjs).
-export const parseAirports = text => text.split('\n').slice(1).filter(Boolean).map(l => {
+export const parseAirports = text => text.split(/\r?\n/).slice(1).filter(Boolean).map(l => {
   const f = l.split('\t');
   return { iata: f[0], name: f[1], lat: +f[2], lon: +f[3], cc: f[4], city: f[5] };
 });
