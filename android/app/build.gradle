@@ -10,7 +10,7 @@ android {
         // Commit count, so each new build installs over the previous one (needs full git history, not a shallow clone).
         def commits = 'git rev-list --count HEAD'.execute(null, rootDir).text.trim().toInteger()
         versionCode commits
-        versionName "0.1.${commits}"
+        versionName new groovy.json.JsonSlurper().parse(file('../../package.json')).version
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.

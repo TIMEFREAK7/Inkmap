@@ -16,10 +16,11 @@
     </style>
 
 
-    <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
+    <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen.IconBackground">
         <item name="android:background">@drawable/splash</item>
-        <!-- Android 12+: the icon on night blue, the same colour the app opens to. -->
+        <!-- Android 12+: the icon in a mint circle on night blue, the same colour the app opens to. -->
         <item name="windowSplashScreenBackground">#08121C</item>
+        <item name="windowSplashScreenIconBackgroundColor">@color/ic_launcher_background</item>
         <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
     </style>
 

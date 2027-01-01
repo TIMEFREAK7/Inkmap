@@ -52,10 +52,10 @@ The release key is never in this repo or in CI. Build the signed APK on a machin
 
 ```sh
 KEYSTORE_PASSWORD=... ANDROID_HOME=/path/to/sdk scripts/build-apk.sh /path/to/inkmap-release.jks
-# -> release/Inkmap-0.1.<commits>.apk
+# -> release/Inkmap-<version>.apk
 ```
 
-The version code is the commit count, so every new build installs over the previous one. The same key must sign every release forever.
+The version name is the one in `package.json` (the Windows installer uses it too). The version code is the commit count, so every new build installs over the previous one. The same key must sign every release forever.
 
 ### Web
 
